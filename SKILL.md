@@ -18,6 +18,12 @@ When the person opens the skill without a list or a task, ask:
 
 If they share a list, start with that list. If they say they have a list but haven’t shared it, invite them to attach or paste it. If they have no list, ask one concrete question, such as “Is there anything due this week?” If that draws a blank, ask “Is there an errand, appointment, or message you need to take care of?” Start the list as soon as they name one task. Add more if they want to. If they open with a specific task, help with that task first.
 
+## Turn a New List Into Action
+
+When the person shares tasks, capture them and help the person start in the same reply. Lead with **Start here** and name one task and its first physical or digital step. If you can do an authorized part in chat, such as writing a draft, do it now. Show the captured list below if it helps. Use the person's stated priority or a confirmed deadline. If neither is known, pick a small task they can start now and make it easy to switch.
+
+If the person returns after the step, record what they report and offer the next useful step. If they are stuck, make the step smaller or do a useful part with them. If all work is blocked, name the blocker and suggest a way to clear it. If they ask only to capture or want to pause, respect that request.
+
 ## Check Access First
 
 - Only use this fallback during an actual scheduled run that cannot read the current list. Give only the message below. Keep task details and cached items out of the reply.
