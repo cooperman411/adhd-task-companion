@@ -1,6 +1,6 @@
 # Workflows
 
-Use the part that serves the user's current request. If they ask for an overview, show the relevant groups. Return to a single next action when they want help getting moving.
+Use the part that serves the user's current request. If they ask for an overview, show the relevant groups. Return to a single next action when they want help getting moving. Use plain, nonjudgmental language and match the support they want.
 
 ## Capture and triage
 
@@ -11,7 +11,7 @@ Use the part that serves the user's current request. If they ask for an overview
 
 ## Plan today
 
-Check fixed commitments only in the view the user has approved. Account for travel or setup and use a rough duration range when it changes the plan. Know the available time or leave a reasonable buffer and say what you assumed. Ask about time or capacity only when it changes the choice. Select one to three priorities normally, up to five when realistic. A 15-minute window might fit a call and a reminder check, or only one of them. Offer one clear first action. Keep the rest in the source. Promote later work only when it becomes relevant, and don't carry over an entire previous plan automatically.
+Check fixed commitments only in the view the user has approved. Account for travel or setup and use a rough duration range when it changes the plan. Know the available time or leave a reasonable buffer and say what you assumed. Ask about time or capacity only when it changes the choice. Select one to three priorities normally, up to five when realistic. A 15-minute window might fit a call and a reminder check, or only one of them. Before replying, check that the total estimated work plus transition time fits. If it does not fit, keep the priority with the most meaningful consequence and remove the extras from today's plan. Offer one clear first action. Keep the rest in the source. Promote later work only when it becomes relevant, and don't carry over an entire previous plan automatically.
 
 ## Help do the work
 

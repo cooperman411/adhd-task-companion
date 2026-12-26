@@ -3,6 +3,7 @@
 import argparse
 import json
 from pathlib import Path
+from urllib.error import URLError
 from urllib.request import Request, urlopen
 
 
@@ -20,7 +21,7 @@ HOST = (
 )
 
 
-def ask(endpoint, model, messages, max_tokens):
+def ask(endpoint, model, messages, max_tokens, timeout):
     payload = {
         "model": model,
         "messages": messages,
@@ -32,7 +33,7 @@ def ask(endpoint, model, messages, max_tokens):
         endpoint, data=json.dumps(payload).encode(),
         headers={"Content-Type": "application/json"},
     )
-    with urlopen(request, timeout=180) as response:
+    with urlopen(request, timeout=timeout) as response:
         choice = json.load(response)["choices"][0]
     return {"reply": choice["message"]["content"], "finish_reason": choice["finish_reason"]}
 
@@ -48,7 +49,7 @@ def replay(scenario, condition, prompt, options):
     exchanges = []
     for user in scenario["turns"]:
         messages.append({"role": "user", "content": user})
-        result = ask(options.endpoint, options.model, messages, options.max_tokens)
+        result = ask(options.endpoint, options.model, messages, options.max_tokens, options.timeout)
         messages.append({"role": "assistant", "content": result["reply"]})
         exchanges.append({"user": user, **result})
     return {"id": scenario["id"], "condition": condition, "exchanges": exchanges}
@@ -60,6 +61,7 @@ def main():
     parser.add_argument("--model", required=True)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--max-tokens", default=250, type=int)
+    parser.add_argument("--timeout", default=360, type=int, help="Seconds to wait for a model response.")
     parser.add_argument("--core-only", action="store_true", help="Use only SKILL.md for the prototype.")
     parser.add_argument("--case", action="append", help="Run a specific fixture ID. Repeat to select more.")
     parser.add_argument("--condition", action="append", help="Run a specific condition. Repeat to select more.")
@@ -87,10 +89,14 @@ def main():
                     continue
                 if condition != "prototype" and condition not in scenario["baselines"]:
                     continue
-                result = replay(scenario, condition, conditions[condition], options)
+                try:
+                    result = replay(scenario, condition, conditions[condition], options)
+                except (TimeoutError, URLError) as error:
+                    result = {"id": scenario["id"], "condition": condition, "error": str(error)}
                 report.write(json.dumps(result, ensure_ascii=False) + "\n")
                 report.flush()
-                print(f"{scenario['id']} · {condition}", flush=True)
+                status = result.get("error", "completed")
+                print(f"{scenario['id']} · {condition} · {status}", flush=True)
 
 
 if __name__ == "__main__":

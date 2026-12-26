@@ -21,7 +21,7 @@ python3 tests/run_behavior.py --model local-instruct --core-only \
   --condition prototype --condition plain --output test-results/replay.jsonl
 ```
 
-Omit `--core-only` to simulate reference loading. The runner includes the scenario's listed references for the prototype. It sends no expected-answer rubric to the model. Use `--case ID` to rerun a selection and `--baseline name=/path/to/SKILL.md` to add a comparator. The names `donna`, `robotdisco`, `assistant`, and `planner` select the corresponding fixture assignments. For RobotDisco's review comparison, concatenate the review skill and its checklist, vocabulary and Org conventions. Keep comparator source files in a separate checkout.
+For LM Studio, start its local OpenAI-compatible server and pass its chat completions URL with `--endpoint`. Set `--model` to the identifier shown by the server. Omit `--core-only` to simulate reference loading. The runner includes the scenario's listed references for the prototype. It sends no expected-answer rubric to the model. Use `--case ID` to rerun a selection and `--baseline name=/path/to/SKILL.md` to add a comparator. The names `donna`, `robotdisco`, `assistant`, and `planner` select the corresponding fixture assignments. For RobotDisco's review comparison, concatenate the review skill and its checklist, vocabulary and Org conventions. Keep comparator source files in a separate checkout.
 
 ## Score and report
 
