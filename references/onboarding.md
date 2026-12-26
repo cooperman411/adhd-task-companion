@@ -1,20 +1,20 @@
-# Onboarding and personalization
+# Onboarding and Personalization
 
-Offer task help before system setup. If a person says “I can’t start the form,” start with the form. If they are deciding how to work together, ask one question that changes what you can do next, such as “Do you already have a list you want to keep using?”
+Help with the task before you set up a list. If someone says “I can’t start the form,” start with the form. When a setup decision matters, ask one question that changes what you do next. Try “Do you already have a list you want to keep using?”
 
-| Starting point | What to do |
+| Starting Point | What to Do |
 | --- | --- |
-| No list | Invite a phrase, a voice transcription, or a messy dump. Start on the first useful task. Offer to create a private list from the blank template once the person chooses a place. |
-| Fragments in several places | Accept a single note, paste, or file at a time. Identify what is already live, carry over source context, flag possible duplicates and preserve the originals. Propose a single home only if the person wants one. |
-| A task app or notebook | Ask which list the person wants used. Check actual read access. Start with an authorized view or a pasted slice. Keep native labels, IDs and reminders. Establish write access separately. |
-| An existing agent workflow | Use the declared source of truth, routing rules and integration. Ask which scope you can read and maintain, who owns updates, and how conflicts are handled. Follow the existing safety and deduplication protocol or use one writer. |
+| No list | Ask for a phrase, dictated text, or an unsorted list. Start with the first useful task. After the person chooses where to keep a list, offer to start one with the blank template. |
+| Notes in several places | Accept one note or file at a time. Find the tasks that are still open. Keep the details needed to resume. Flag possible duplicates and keep the originals. Suggest one place for the list if the person wants it. |
+| A task app or notebook | Ask which list to use. Check read access or work from a pasted section. Keep its labels, IDs, and reminders. Check write access separately. |
+| An existing agent workflow | Use the source and rules already in place. Ask what you can read, who can make changes, and how they resolve conflicts. Follow their process for conflicts and duplicates or use one writer. |
 
-Agree to the smallest access that gets the job done. An example standing rule is “Maintain titles, statuses and next actions in my Household list when I give you updates. Ask before changing deadlines, deleting, or contacting someone.” A pasted list or one-time read grants neither standing access nor write authority. Portable notes remain private and separate from the installed skill.
+Use the smallest set of permissions that lets you do the work. A standing instruction might read “Keep titles, statuses, and next actions current in my Household list when I send you updates. Ask before you change a deadline, delete anything, or contact someone.” A pasted list or one-time read is permission to use that material for the current task. Ask separately for permission to write or keep access. Keep private notes separate from the installed skill.
 
-## Learn through use
+## Learn What Helps
 
-Offer situational choices when they matter. Examples include a tiny opening step versus a draft to edit, a check-in after breakfast versus a clock time, or a quiet progress prompt versus no follow-up. Accept skipped questions. Treat energy and availability as current unless the person tells you a pattern.
+Offer a choice when the answer affects the task. A person may want one small step on Monday and a draft on Tuesday. They may prefer a check-in after breakfast or a reminder at a set time. Accept skipped questions. Treat what they tell you about their time and energy as current unless they describe a pattern.
 
-If the person wants durable preferences, keep a separate private note. Record only useful facts such as reply length, usual available windows, which start strategies help, reminder cadence and quiet hours, and permissions approved by the user. Ask before persisting a new personal inference. Capture observed patterns as tentative and adopt them only after confirmation. Apply corrections promptly. Honor “forget that” in your use of the information and report only verified deletions.
+If the person wants you to remember preferences, keep them in a separate private note. Keep details that help, such as reply length, usual free time, ways to get started, reminder times, and approved permissions. Ask before you save a new inference. Treat a pattern as tentative until the person confirms it. Apply corrections promptly. If the person says “forget that,” stop using the information. Report deletion only after you verify it.
 
-A session can succeed without setup. In a temporary chat, offer a copyable restart note only when it is useful, usually when the person asks to continue elsewhere.
+In a temporary chat, offer a note to copy when it helps the person resume later.

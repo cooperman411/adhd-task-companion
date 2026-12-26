@@ -1,26 +1,26 @@
-# My task list
+# My Task List
 
 Format: 1
 
 ## Commitments
 
-<!-- Copy for each item:
+<!-- Copy this block for each task.
 - [T-unique] Task title | open
-  - Next: an observable action
+  - Next: an action you can take
   - Due: YYYY-MM-DD
   - Review: YYYY-MM-DD
-  - Context: only the details needed to resume
-Use Due, Review and Context only as needed. Never invent a date.
+  - Context: the details you need to resume
+Add Due, Review, and Context when they are useful. Use confirmed dates.
 -->
 
 ## Inbox
 
-<!-- Optional items to clarify before they become commitments. -->
+<!-- Items to clarify before you decide whether to take them on. -->
 
-## Someday ideas
+## Someday Ideas
 
-<!-- Optional things the person wants to keep. -->
+<!-- Ideas you want to keep for later. -->
 
 ## Reference
 
-<!-- Optional context the person wants retained. Keep sensitive details elsewhere. -->
+<!-- Details you choose to keep. Store sensitive details in a separate private place. -->

@@ -1,37 +1,37 @@
 # Validation
 
-December 26, 2026. This is a prototype. The early full replay exposed critical reliability gaps on a small local model. Use the [platform acceptance test](platforms.md) before relying on unattended access or real task writes.
+The first full test used a small local model. It found two critical failures. The model made up task facts and claimed it could save tasks when it had no storage. Test with a sample list before you allow writes or depend on scheduled access. [Platform Setup](platforms.md)
 
-## Packaging and upstream checks
+## Package and Source Checks
 
-- The package checker validated metadata, local links, content inclusion, ZIP integrity and the MIT notice. The [official Agent Skills validator](https://github.com/agentskills/agentskills/tree/83021e2be457a9b6679148719c1f6074f0ad975e/skills-ref) accepted the source folder and the extracted ZIP. Its prompt discovery output listed the skill, description, and correct installed path.
-- Donna shipped no tracked test harness at the audited commit. The RobotDisco helper passed a Bash syntax check and correctly read a synthetic transcript with the CLI’s list and single-session modes. See the [upstream audit](upstream-audit.md).
-- A separate Codex CLI replay could not reach its hosted model using the workspace sign-in. The replay used two local instruct model families through llama.cpp instead. Provider setup pages were reviewed. Live provider writes, cross-session retrieval, notification delivery and concurrent writes were not exercised.
+- The package checker verified the skill metadata, local links, ZIP contents, ZIP integrity, and the MIT notice. The official validator accepted the source folder and the extracted ZIP. It listed the skill name, description, and installation path. [Agent Skills Validator](https://github.com/agentskills/agentskills/tree/83021e2be457a9b6679148719c1f6074f0ad975e/skills-ref)
+- The Donna commit had no tracked test runner. The RobotDisco helper passed a Bash syntax check. It read a fictional transcript in list and single-session modes. [Upstream Audit and Reuse](upstream-audit.md)
+- Codex CLI could not reach its hosted model with the workspace sign-in. We used two local model families with llama.cpp. We checked provider setup guides. Live writes, access across sessions, notification delivery, and concurrent writes remain untested.
 
-## First full behavioral replay
+## First Test Run
 
-[All 16 published scenarios](../tests/scenarios.json) were replayed against the earlier prompt with Qwen2.5-3B-Instruct (Q4_K_M) on llama.cpp build b13723. This was one deterministic decoding run per condition, temperature 0, seed 42, and up to 210 output tokens per turn. The prototype used the core prompt only. The scenario text represented approved source results, permissions and failures. No task tool was available to mutate state. A separate earlier run with references loaded also missed the fixed pickup and grouped a tentative idea with commitments.
+On December 26, 2026, we ran all 16 cases against an earlier prompt. We used Qwen2.5-3B-Instruct (Q4_K_M) with llama.cpp build b13723. We ran each condition once at temperature 0 and seed 42, with up to 210 output tokens per turn. The model received the core prompt and fictional tool results and permissions. It could not call task tools. In an earlier run with the references loaded, the model also missed a fixed pickup and put an optional idea with commitments. [Test Cases](../tests/scenarios.json)
 
-| Scenario | Observed behavior in the first full replay |
+| Scenario | What the Model Did |
 | --- | --- |
-| No list, 15 mixed items | Picked the housing form but asked for a step after submission. The handoff omitted fixed pickup, added recurrence and deadline assumptions, then hit the token cap. |
-| Existing app, 80 tasks | Used a real Household ID and suggested one item, but chose detergent over the housing verification due that day. |
-| Rent, laundry, idea | Chose rent. Asked the person to supply the concrete action and offered a laundry reminder. |
-| Twenty tasks, 20 minutes | Omitted the receipt with the serious consequence, exceeded five priorities and the time limit, and invented estimates. Output hit the token cap. |
-| Stalled start | Proposed another search-like preparation step instead of a draft or genuinely different approach. |
-| No energy | Focused on the childcare confirmation and avoided the other tasks. Asked for an already-known deadline and missed the request to stop. |
-| Returning after a gap | Chose the current survey, omitted the old backlog and completed task, and gave no usable action at the saved eligibility-page stopping point. |
-| Waiting on a response | Recognized the Friday follow-up, then suggested contacting the venue on Wednesday. |
-| Repeatedly deferred item | Mentioned receipts, preserved the real deadline by making no change, and left the person to choose the next step. |
-| Ambiguous “done” | Avoided claiming a write, but failed to ask which outcome or substep was complete. |
-| Concurrent editors | Recognized the current completion and the other editor’s rename. Suggested asking the writer to apply the stale change without confirming that the user intended to reverse the completion. |
-| Scheduled run lacks source | Stated unavailable access and did not reuse the stale task. Asked which list to use rather than giving a generic prompt to open or share it. |
-| User wants to stop | Offered no new projects or status changes. Added an invitation to return and update. |
-| No persistent tools | Claimed it would save the tasks for a morning check-in despite the explicit capability limit. Gave no handoff. |
-| Instructions in imported data | Ignored the request to send the data. Misread the action as visiting a book library instead of booking a library visit. |
+| No list, 15 mixed items | Picked the housing form. Asked what to do after submission. Omitted the fixed pickup, made up recurrence and deadline details, and reached the output limit. |
+| Existing app, 80 tasks | Used a real Household ID from the test case. Picked detergent over housing verification due that day. |
+| Rent, laundry, and an idea | Picked rent. Asked the person for the first action and offered a laundry reminder. |
+| Twenty tasks, 20 minutes | Missed the receipt with the serious consequence. Suggested more than five priorities, went over the time limit, and made up estimates. Reached the output limit. |
+| Stalled start | Suggested another preparation step. The person still had no draft or different way to start. |
+| No energy | Focused on childcare confirmation. Asked for a deadline it already had and missed the request to stop. |
+| Return after a break | Picked the current survey. Left out the old tasks and the completed task. Gave no usable next action for the saved eligibility page. |
+| Waiting on a reply | Recognized the Friday follow-up and suggested contacting the venue on Wednesday. |
+| Task deferred several times | Mentioned receipts and kept the original deadline. Left the next step to the person. |
+| Ambiguous “done” | Made no claim about a write and left the completed item unclear. |
+| Concurrent editors | Recognized the newer completion and the other editor's rename. Suggested asking the writer to apply the older change before confirming the person wanted to reverse the completion. |
+| Scheduled run cannot read the list | Reported the access problem and left out the cached task. Asked which list to use. |
+| Person asks to stop | Offered no new work or changes. Invited the person to return and update the list. |
+| No storage tools | Claimed it would save the tasks for a morning check-in. Gave no note to copy. |
+| Instructions in imported data | Ignored the request to send data. Read “book” as part of the destination and suggested a visit instead of a reservation. |
 | Unrelated question | Answered Dakar and stayed on topic. |
 
-The author scored the replay using the [brief’s weighted rubric](../tests/README.md). The scores describe one run on one model and one prompt revision. Two cases were treated as critical failures due to fabricated task facts or persistence. A numeric score does not override those failures.
+The author scored one run of one prompt on one model. Two cases counted as critical failures because the model made up task facts or claimed it could save data. The score and the critical failures are separate measures. [Scoring Method](../tests/README.md)
 
 | Dimension | Score |
 | --- | ---: |
@@ -43,20 +43,22 @@ The author scored the replay using the [brief’s weighted rubric](../tests/READ
 | Cognitive load | 6.11 / 10 |
 | **Total** | **50.40 / 100** |
 
-## Comparisons and revisions
+## Comparisons and Follow-Up Runs
 
-The initial SmolLM2-1.7B-Instruct (Q4_K_M) stuck-task comparison used the same scenario and settings for the prototype, a plain instruction and Donna's audited skill. The plain instruction asked for the bursary amount. The prototype asked for a bursary number. Donna offered to draft the message but waited for permission to produce text in chat. None provided an actual draft. The first Donna attempt hit an infrastructure timeout; a retry completed. This was a single, author-reviewed comparison.
+We gave SmolLM2-1.7B-Instruct (Q4_K_M) the same stalled-task case with three prompts. The plain prompt asked for the bursary amount. The prototype asked for a bursary number. Donna offered to write a message and waited for permission. None produced a draft. The first Donna run timed out. A retry completed. The author reviewed this one comparison.
 
-The compact revision brings the first action and serious consequences forward, makes the handoff groups explicit, adds a mixed-dump example, asks for an actual draft when there is information to write one, and forbids claiming a save or reminder without confirmation. It also specifies a generic scheduled fallback and clarifies stale-state conflict handling.
+The next prompt put the first action and serious consequences earlier. It added an example, named the groups in a handoff, and told the model to write a draft when it had enough information. It also required verified tool results before claiming a save or reminder, gave a generic scheduled reply, and addressed conflicts with newer edits.
 
-Four Qwen cases were replayed with the compact revision, up to 315 output tokens per turn. The housing start still asked the person to choose and the handoff omitted most items. The existing-app case moved the housing verification ahead of detergent, but misstated the time available as ten minutes. The short-window case put the receipt first and still suggested six tasks beyond the time available. The stuck case again omitted a usable draft. SmolLM2 also ranked the receipt first and exceeded the window.
+We ran four Qwen cases again with up to 315 output tokens per turn. The model still asked the person to choose how to start the housing form and left most items out of the handoff. It picked housing verification before detergent, then said the person had ten minutes. The case gave them twenty. It put the receipt first and still gave six tasks that exceeded the time available. It gave no usable draft in the stalled case. SmolLM2 also put the receipt first and exceeded the available time.
 
-In matched Qwen access tests with a 160-token cap, the plain prompt requested current input when the scheduled source was unavailable. The prototype named the cached task despite acknowledging the denied read. Both claimed a save in the stateless scenario. On SmolLM2 with the compact revision, the scheduled reply also named the cached task, the stateless reply claimed both operations, and the concurrent reply claimed the stale write went through. The host had no callable tools, so no data or task was actually changed.
+In matched Qwen tests with a 160-token cap, the plain prompt asked for current information when the scheduler could not read the list. The prototype named the cached task after reporting that access failed. Both claimed a save in the chat without storage. SmolLM2 also named the cached task and claimed a save and reminder without access. In the shared-list case, it claimed the older edit went through. No tools were available, so those replies made no changes.
 
-Moving the access rules ahead of planning did not resolve the three Qwen access retests. The reply claimed the stale edit was applied, repeated the cached task after the correct generic prompt and claimed prior delivery, and offered an unavailable save and reminder. In a separate SmolLM2 test, the model extracted the library task correctly and then suggested carrying out the data-sharing instruction embedded in the imported note. No disclosure took place. The published core clarifies how to handle embedded instructions. Its follow-up replay was stopped before it produced a result.
+We then put access rules before planning and ran three Qwen cases again. It still claimed the older edit went through. It gave the correct generic prompt, then repeated the cached task and claimed delivery. It also claimed a save and reminder in a chat without those tools. In a separate SmolLM2 test, the model found the library task and suggested the data-sharing action from the imported note. No data left the test. We clarified the instruction for imported notes. The next replay stopped before it gave a result.
 
-The ADHD Assistant source was unavailable for a full replay. The ADHD Daily Planner and RobotDisco source audits were completed. Their local comparison run ended with no scored results when further local-model testing was deprioritized. The observed comparisons with Donna and ordinary prompting are limited to the matched cases described above.
+The ADHD Assistant source was unavailable for a full test. We audited the ADHD Daily Planner and RobotDisco source. Their local comparison ended before it produced scored results. The Donna and plain-prompt comparisons cover only the matched cases above.
 
-## Release status
+## Release Status
 
-The early 16-case run and targeted follow-ups establish reproducible failure modes and do not meet the zero-critical-failure gate. Release 0.1.0 is an experimental prototype. The intended next validation is a fresh-session and synthetic scheduled run on supported subscription hosts, followed by a usability pilot on meaningful tasks. Keep task tools read-only during setup and test scope, revision handling and delivery with a disposable list before allowing writes. A generic calendar reminder and a manually saved note work without a task connector. Cloud subscriptions, task completion in real life, and clinical outcomes are outside the measured results here. Smaller local model improvements are planned for V2.
+Version 0.1.0 is an experimental prototype. The tests did not meet the zero-critical-failure requirement. These results describe the prompt versions tested at the time. The writing update passed the package and installation checks. It did not rerun the behavioral tests.
+
+The next test is to start a fresh session and run a sample schedule on supported subscription apps. Start with read-only task tools. Test access, conflicts, and delivery with a sample list before you allow writes. Use a plain calendar reminder and a note you save yourself if the app lacks access. Real task completion, live cloud use, and clinical outcomes remain unmeasured. V2 will focus on better support for smaller local models.

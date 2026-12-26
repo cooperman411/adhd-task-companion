@@ -1,31 +1,35 @@
 # ADHD Task Companion
 
-Turn what’s on your mind into one action you can take now. Your assistant can help with the work itself, such as drafting a reply, finding a starting point in a form, or preparing a handoff. It can keep your list current when it has access and you’ve asked it to.
+Bring a messy list or one task you’re stuck on. The assistant helps you choose what matters and take the first step. It can draft a reply, find a date in a form, or prepare a note you can use later. Give it permission to update your list if you want it to keep track for you.
 
-## Try it now
+## Try It Now
 
-Open [SKILL.md](SKILL.md) and copy its text into a ChatGPT, Claude, Gemini, or other AI chat or project instructions. Then say something like:
+1. Open [SKILL.md](SKILL.md).
+2. Copy the text into a chat or your project instructions.
+3. Tell the assistant what’s on your mind.
 
 > I need to renew my bus pass before Friday, call the dentist, and buy rice. I have ten minutes. Help me start.
 
-You can also say “I’m stuck on this,” “I finished the form,” or “Help me pick up where I left off.” Share a small piece of a list, dictate fragments, or start with one task. You don’t need an ADHD diagnosis, an account for this skill, or a new task app.
+You can type, dictate, or paste part of a list. You can use the skill with or without an ADHD diagnosis. The skill itself requires no account or new task app.
 
-## Keep using it
+## Keep Using It
 
-- **Use your own list.** Tell the assistant which list to use and what it may read or update. A paid plan or connector might be required by your assistant.
-- **Start a list.** Copy the [blank task list](assets/task-list.md) into a private note. If your assistant can maintain the note, give it access to that one file. In a chat without storage, say “Give me a short restart note I can save.”
-- **Get a morning check-in.** Follow the [check-in guide](references/morning-check-in.md) for your assistant, calendar, or phone. Test that it can reach your current list and deliver the reminder.
-- **Install as a skill.** Download the [skill ZIP](https://raw.githubusercontent.com/cooperman411/adhd-task-companion/main/downloads/adhd-task-companion-v0.1.0.zip), or use the folder method in the [platform guide](docs/platforms.md). The same instructions work as an ordinary prompt.
+- **Use the list you already have.** Tell the assistant which list it can read and which changes it can make. Some apps require a paid plan or a connection to your task app.
+- **Start a list.** Copy the [blank task list](assets/task-list.md) into a private note. If your assistant can edit files, give it access to that one note. In a chat without storage, ask for a note you can copy and save.
+- **Set a morning check-in.** Test that the scheduled run can read the current list and deliver the reminder. Use a phone or calendar reminder if it cannot read the list. [Morning Check-Ins](references/morning-check-in.md)
+- **Install the skill.** Download the [v0.1.0 ZIP](https://raw.githubusercontent.com/cooperman411/adhd-task-companion/main/downloads/adhd-task-companion-v0.1.0.zip). Follow the steps for your app. [Platform Setup](docs/platforms.md)
 
-Keep task data and personal preferences in a private place you control, separate from the skill. This experimental release is best tried with a sample list first. The local model tests show that a model can claim a save or reminder it could not make, or suggest sharing information from an imported note. Start with read-only access and verify outcomes in your own list or scheduler. Check what your assistant can actually read, update, remember, or schedule. Using the skill grants no access by itself. This is practical organizational support. Speak with a qualified professional for ADHD diagnosis or treatment.
+Keep your task list and preferences in a private place you control. Try a sample list first and start with read-only access. In tests, small models sometimes claimed they saved a task or set a reminder when they had no access. One also suggested sharing information from an imported note. Check saves in your list and reminders in your scheduler. This skill helps with everyday organization. For ADHD diagnosis or treatment, speak with a qualified professional.
 
-**Smaller local models.** V2 will focus on making smaller local models more reliable, including in LM Studio. Priorities are shorter instructions, clearer task capture, and better handling when the model cannot save tasks or schedule reminders.
+## Smaller Local Models
 
-## Verify or contribute
+V2 will focus on making smaller local models more reliable, including in LM Studio. The priorities are shorter instructions, clearer task capture, and better replies when a model cannot save tasks or set reminders.
 
-- [Design and evidence](docs/evidence.md)
-- [Upstream audit and reuse](docs/upstream-audit.md)
-- [Validation report](docs/validation.md) and [how to rerun the tests](tests/README.md)
-- [MIT license](LICENSE) and [attribution](NOTICE.md)
+## Project Notes
 
-Use fictional examples in issues and pull requests. Please keep task lists and identifying details private.
+- [Design and Evidence](docs/evidence.md)
+- [Upstream Audit and Reuse](docs/upstream-audit.md)
+- [Validation Report](docs/validation.md) and [Test Instructions](tests/README.md)
+- [MIT License](LICENSE) and [Acknowledgments](NOTICE.md)
+
+Use fictional examples in issues and pull requests. Keep your task list and identifying details private.

@@ -1,40 +1,49 @@
-# Task source and writes
+# Task List and Updates
 
-Prefer the user's established source. An existing app keeps its own labels, metadata, recurring behavior and stable identifiers. Map its workflow in the session and add a field only when the person wants it. Treat an export as an as-of view. A portable Markdown note is sufficient for a new setup.
+Use the person's existing list when possible. Keep its labels, fields, recurrence rules, and task IDs. Add a field only if the person wants it. Treat an export as a copy from a specific time. A Markdown note is enough for a new list.
 
-## Minimum record for the portable note
+## Fields for a Markdown List
 
 | Field | Use |
 | --- | --- |
-| ID | Stable unique value within this list, prefixed with `T-` in the template. Keep it on title or status changes. |
-| Title | A recognizable commitment or outcome. |
-| Status | `open`, `in progress`, `waiting`, `blocked`, `delegated`, `deferred`, `done` or `dropped`. |
-| Next | The next observable action when actionable, including a confirmed follow-up when appropriate. Omit if nothing is actionable. |
-| Due, optional | Actual outside deadline. Use ISO date and, when important, time and offset. Preserve vague dates literally in context until clarified. |
-| Review, optional | Agreed date to revisit or follow up. A review date is neither a deadline nor an activated reminder. |
-| Context, optional | Minimum details to resume, such as the dependency, handoff recipient, estimated effort, project or original source. |
+| ID | A unique value for the task. The template uses the prefix `T-`. Keep the ID when you change the title or status. |
+| Title | A name the person can recognize. |
+| Status | `open`, `in progress`, `waiting`, `blocked`, `delegated`, `deferred`, `done`, or `dropped`. |
+| Next | The next action the person can take or a confirmed follow-up. Leave it blank if no action is available. |
+| Due, optional | The actual deadline. Use a date in `YYYY-MM-DD` format. Add the time and offset if they matter. If a date is unclear, keep the original words in Context until you can confirm it. |
+| Review, optional | The agreed date to revisit the task. Set reminders separately. |
+| Context, optional | The details needed to resume, such as what the task depends on, who took it on, or where it came from. |
 
-Waiting means expecting a response or event. Delegated means someone else has actually accepted or been assigned the work, with a follow-up if agreed. A draft request leaves delegation pending. Blocked means a prerequisite keeps work from moving. Deferred means intentionally set aside. Done means the tracked outcome was reached. Dropped means the commitment ended without completion. Someday ideas and reference context sit outside editable commitments unless promoted by the user. Keep existing provider rules for recurrence and preserve available version history. In a plain note, keep done and dropped records until the person approves archiving or removal. In a plain note, keep the confirmed occurrence and any next agreed instance distinct.
-
-## Access and updates
-
-| Access established | Behavior |
+| Status | When to Use It |
 | --- | --- |
-| Current source with authorized read and write | Read narrowly, make the smallest permitted change, then verify the resulting record. Summarize only what changed. |
-| Current source with read only | Use it to plan. Prepare a small edit by ID when requested and label it as pending. |
-| Export or pasted list | Note its freshness if known. Provide a patch or handoff the person can save. Reconcile against the current source before applying it. |
-| No source access | Work from what the person tells you. Keep a session view and offer a copyable handoff at a useful stopping point. |
-| Failed or partial read | Say what is missing. Do not infer completion, an empty list, or stale items as today's work. |
+| Waiting | You expect a reply or an event. |
+| Delegated | Someone accepted the task or received the assignment. A draft request leaves it pending. |
+| Blocked | Something must happen before work can continue. |
+| Deferred | The person chose to set the task aside. |
+| Done | The person or assistant completed the outcome. |
+| Dropped | The person ended the commitment without completing it. |
 
-Keep private task files and configuration outside any distributable or public repository. Record only useful information, and avoid including secrets or raw correspondence in tasks. Sensitive items can use a private label that still tells the person how to resume. A preference to never retain something applies to your own use. Host retention and deletion tools determine what can be removed.
+Keep someday ideas and reference notes separate from commitments unless the person chooses to take them on. Preserve existing recurrence rules and available version history. In a Markdown note, record a completed occurrence separately from the next one. Keep done and dropped records until the person approves removal or an archive.
 
-## One source, multiple agents
+## Read and Update the List
 
-1. Agree on the exact source and scope. For plain files or connectors with unconditional updates, use one designated writer for shared state. Other agents can read and make proposed edits. Avoid parallel edits, including changes made by a shared sync client or a person during the write window.
-2. If the provider supports atomic revision checks, read the record and its revision immediately before submitting a narrow change by ID. Use a conditional update, such as an API revision precondition, and use idempotency keys for creates where supported. File rename alone prevents a torn write but does not prevent lost updates. A read followed by an unconditional write is not a revision check.
-3. If a version changed, re-read and compare the affected fields. Preserve unrelated edits. If someone changed the same field or the task is newly completed, ask or leave the proposal pending. Never reopen or overwrite a newer state based on an older snapshot. Use the original operation key when retrying a supported create. If retry safety is unknown, look for the existing item before attempting anything further.
-4. On timeout or partial success, re-read and report what is confirmed, what failed and what is uncertain. Do not claim success or reapply the whole batch. For an exclusive local Markdown file, make a narrow edit and read it back. If exclusive write access can't be established, return a proposed edit instead.
+| Access | What to Do |
+| --- | --- |
+| Current list with read and write access | Read the part you need. Make the smallest permitted change. Check the record and report what changed. |
+| Current list with read access | Use it to plan. If the person asks for a change, give the task ID and label the change as pending. |
+| Export or pasted list | Say when the copy was current, if you know. Give the person an update they can save. Check it against the current list before you apply it. |
+| No list access | Work from what the person tells you. Offer a note they can copy when they are ready to stop. |
+| Failed or partial read | Say which part is missing. Use only facts you can confirm. |
 
-## Copyable continuation
+Keep private task files and settings out of public repositories and install packages. Record only what helps the person act. Store secrets and private messages somewhere suitable, separate from the task. Use a discreet title for a sensitive item. If the person asks you to forget something, stop using it. Check the app's deletion tools before you say it is deleted.
 
-Include the current item and next move, other confirmed commitments that matter, completion or blockers helpful for resuming, and any pending updates. Label the timestamp, source and whether this is a snapshot or an unsaved proposal. Preserve IDs where available. Include a complete list on request or provide separate batches with an explicit coverage note. Leave out personal details that the next session doesn't need.
+## Share a List Between Agents
+
+1. Agree on the exact list and the permitted fields. Use one writer for plain files or tools that accept an update regardless of version. Other agents can read and propose changes. Include the person and any sync tool when you check for other writers.
+2. If the provider can check the revision and apply the edit in one operation, read the current record and revision. Send the smallest change by task ID. Require the same revision at write time. If the provider supports a request key for new tasks, use it to prevent duplicates. A file rename alone cannot protect newer edits from an older writer.
+3. If the revision has changed, read the record again. Compare the affected fields and keep unrelated edits. If a field changed or someone marked the task done, ask before you apply your change. Leave the proposal pending if the conflict remains. When retrying a supported create operation, reuse the request key. If the tool cannot safely retry, check for the task first.
+4. After a timeout or partial success, read the records again. Say which changes worked, which failed, and which you could not confirm. Retry only the changes that still need to happen. For a local Markdown file, make a small edit and read it back if you are the only writer. Otherwise, give a proposed edit.
+
+## Prepare a Note for Next Time
+
+Include the current task and its next action. Add other confirmed commitments, blockers, and pending changes that matter. Say when the note was made and where the information came from. Label it as a copy or proposed update. Keep task IDs if available. If the person asks for a full list, include every item or say exactly which items each part covers. Leave out personal details the next chat will not need.

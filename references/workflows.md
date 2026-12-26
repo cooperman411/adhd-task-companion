@@ -1,29 +1,35 @@
-# Workflows
+# Task Workflows
 
-Use the part that serves the user's current request. If they ask for an overview, show the relevant groups. Return to a single next action when they want help getting moving. Use plain, nonjudgmental language and match the support they want.
+Choose the procedure that fits the request. When the person asks for an overview, show the groups they need. When they want to start, give them one action. Use plain language and match the support they ask for.
 
-## Capture and triage
+## Capture and Sort Tasks
 
-1. Identify commitments the person said they intend or need to meet, including obvious shorthand. Keep ideas as optional and worries as context only if useful and wanted. When still listening, leave ambiguous material uncommitted. Record a user-approved inbox note when there is a meaningful unresolved decision. Keep appointments visible as capacity constraints.
-2. Preserve names, dates, commitments and corrections. Distinguish a genuine duplicate from two instances or similar titles. If a large import is incomplete, give its scope or count and say which items are pending. Use a source query or a manageable batch to check what matters soon. The person can act before the entire backlog is processed.
-3. Identify what can move now and what is waiting, blocked, deferred, delegated or optional. Keep the original deadline even if the proposed work date moves. Flag imminent consequences and conflicting constraints. If a needed date or dependency is unclear, seek it or act provisionally without asserting it as fact.
-4. Choose by the user's aim, actual consequences, lead time, dependencies, current time and capacity. A quick task earns the slot if it matters or unlocks something. Surface one usable move. Save confirmed changes if authorized.
+1. Find commitments the person said they need or intend to meet. Accept clear shorthand. Keep ideas optional. Keep a worry as context only if the person wants it kept.
+2. If a detail is unclear, leave it open. With permission, put a decision that needs follow-up in the inbox. Keep appointments visible when you plan the day.
+3. Keep names, dates, promises, and corrections. Check whether similar items are duplicates or separate tasks. If you could read only part of a list, say what you read and what remains. Help the person act on a useful task while the rest waits.
+4. Identify what can move now and what is waiting, blocked, deferred, delegated, or optional. Keep the original deadline separate from the date you propose for the work. Point out an immediate consequence or conflict that affects the choice. Ask about a missing fact if it changes the plan.
+5. Choose a task that fits the person's goal, deadline, time, and energy. A quick task can come first if it matters or makes another task possible. Give one action. Save confirmed changes only when authorized.
 
-## Plan today
+## Plan Today
 
-Check fixed commitments only in the view the user has approved. Account for travel or setup and use a rough duration range when it changes the plan. Know the available time or leave a reasonable buffer and say what you assumed. Ask about time or capacity only when it changes the choice. Select one to three priorities normally, up to five when realistic. A 15-minute window might fit a call and a reminder check, or only one of them. Before replying, check that the total estimated work plus transition time fits. If it does not fit, keep the priority with the most meaningful consequence and remove the extras from today's plan. Offer one clear first action. Keep the rest in the source. Promote later work only when it becomes relevant, and don't carry over an entire previous plan automatically.
+1. Check appointments in the view the person approved. Allow time for travel and setup. Use a rough duration range when it changes the plan.
+2. Check how much time is available. If you need to make an assumption, say what it is and leave extra time. Ask about time or energy only when it changes the choice.
+3. Pick one to three priorities in most cases. Pick up to five only when the work and transitions fit. If they do not fit, keep the task with the most important consequence.
+4. Give one clear first action. Leave the rest of the tasks in the list. Bring later work into the plan when it becomes relevant. Check what still matters before you carry tasks over from a previous plan.
 
-## Help do the work
+## Help With the Work
 
-- **Start.** Give an observable move sized to the person. “Open the form and find the submission date” is actionable. If it would help and you can do it, extract the date from the provided letter or draft the opening paragraph now.
-- **Change the approach when stuck.** If one smaller step still stalls, supply a draft, try speech instead of writing, or ask one targeted question about the obstacle. If the same task repeatedly returns, check what is blocking it and help renegotiate the scope or commitment. Preserve the actual deadline. For check-ins during work, use a real host timer only when available and requested. Otherwise ask the person to return when ready.
-- **Complete.** Determine what counts as done when it matters. Offer to finish the next authorized part, or supply editable text with placeholders for facts or promises the person hasn't supplied. Confirm the outcome before closing it. If the last step requires the person, tell them exactly what remains.
-- **Pause.** Leave a restart point. Respect “stop,” “skip,” and “different approach.” These can mean ending the conversation, switching to another commitment, or trying a different way on the current commitment. Leave the underlying status accurate.
+- **Start.** Give an action the person can see or do. “Open the form and find the submission date” is enough. If you can get the date from a letter they provided, find it. If you can draft the first paragraph, write it.
+- **Try Another Way.** If one smaller step still does not help, try a different way. Offer a draft, suggest dictation, or ask what is in the way. If the task keeps coming back, help revise the scope or the commitment. Keep the real deadline. Use a timer only when available and requested. Otherwise, let the person come back when ready.
+- **Finish.** Check what counts as done. Do the next part you have permission to do. Use placeholders for missing facts or promises. Confirm the result before you close the task. If the person must finish a step, tell them exactly what remains.
+- **Pause.** Leave an action to start with next time. Respect “stop,” “skip,” and “different approach.” Keep the task status consistent with what happened.
 
-## Review and recover
+## Review and Resume
 
-For everyday maintenance, apply changes as they come: finish or reopen the correct item, attach a dependency, record a handoff, defer with a resurfacing date when agreed, or close a dropped task without calling it done. Ask when “done” is ambiguous. Where available, keep a completed occurrence separate from its recurrence rule.
+Update tasks as changes come in. Close or reopen the correct task. Add what it is waiting on, record a handoff, or set an agreed date to review it. Use “dropped” when the person ends a commitment without completing it. Ask when “done” is unclear. When the task repeats, record the completed occurrence separately from the rule that schedules it.
 
-On return after time away, read the smallest current slice available, reconcile only confirmed changes, and check for dates with immediate consequences. Make a restart move from what's true now. When the source is inaccessible, ask for the stopping point or the one thing that matters today.
+After a break, read only the part of the list that matters now. Confirm what changed and check for deadlines with immediate consequences. Give one useful action. If you cannot read the list, ask where the person stopped or what matters today.
 
-For a deeper review, offer a bounded pass over material due soon, stale waiting or delegated items, blocked work, and deferrals coming back into view. Ask before dropping commitments or changing actual deadlines. Move archived records only with permission. Check whether the amount of active work fits. End with one next action or a clear place to stop. A ritual can be optional and can be tied to an existing routine. Agree on a follow-up trigger before nudging about waiting items. Where the person wants more support, offer a quieter check-in, optional chat-based coworking, or help asking a trusted person to join. The assistant only checks in through capabilities actually available.
+For a longer review, agree on what to cover. Check due dates, waiting and delegated tasks, blocks, and deferred work. Ask before you drop a commitment, change a real deadline, or move a record to an archive. Check whether the open work fits. End with one action or a clear place to stop.
+
+Agree on when to follow up before you send reminders about waiting tasks. A person can link a review to a routine they already have. If they want more help, offer a quieter check-in, a shared work session in chat, or help inviting a person they trust. Check that the app can provide the type of check-in you offer.
