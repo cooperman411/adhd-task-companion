@@ -2,11 +2,18 @@
 
 Bring a messy list or one task you’re stuck on. The assistant helps you choose what matters and take the first step. It can draft a reply, find a date in a form, or prepare a note you can use later. Give it permission to update your list if you want it to keep track for you.
 
-## Try It Now
+## Use It From GitHub
 
-1. Open [SKILL.md](SKILL.md).
-2. Copy the text into a chat or your project instructions.
-3. Tell the assistant what’s on your mind.
+Copy this prompt into your assistant or agent.
+
+```text
+Go to https://github.com/cooperman411/adhd-task-companion
+Read SKILL.md and use it to help me with my tasks. Open the linked references as needed.
+```
+
+If your assistant can’t open GitHub, copy the text from [SKILL.md](SKILL.md) into the chat. To reuse the instructions, save them in your project settings if your app supports that.
+
+Then tell the assistant what’s on your mind.
 
 > I need to renew my bus pass before Friday, call the dentist, and buy rice. I have ten minutes. Help me start.
 
@@ -17,9 +24,12 @@ You can type, dictate, or paste part of a list. You can use the skill with or wi
 - **Use the list you already have.** Tell the assistant which list it can read and which changes it can make. Some apps require a paid plan or a connection to your task app.
 - **Start a list.** Copy the [blank task list](assets/task-list.md) into a private note. If your assistant can edit files, give it access to that one note. In a chat without storage, ask for a note you can copy and save.
 - **Set a morning check-in.** Test that the scheduled run can read the current list and deliver the reminder. Use a phone or calendar reminder if it cannot read the list. [Morning Check-Ins](references/morning-check-in.md)
-- **Install the skill.** Download the [v0.1.0 ZIP](https://raw.githubusercontent.com/cooperman411/adhd-task-companion/main/downloads/adhd-task-companion-v0.1.0.zip). Follow the steps for your app. [Platform Setup](docs/platforms.md)
 
 Keep your task list and preferences in a private place you control. Try a sample list first and start with read-only access. In tests, small models sometimes claimed they saved a task or set a reminder when they had no access. One also suggested sharing information from an imported note. Check saves in your list and reminders in your scheduler. This skill helps with everyday organization. For ADHD diagnosis or treatment, speak with a qualified professional.
+
+## Optional Install
+
+Use the [v0.1.0 ZIP](https://raw.githubusercontent.com/cooperman411/adhd-task-companion/main/downloads/adhd-task-companion-v0.1.0.zip) if your app asks for an archive when you install a skill. For apps that load a skill folder, use a checkout of this repo or extract the ZIP. [Platform Setup](docs/platforms.md)
 
 ## Smaller Local Models
 

@@ -1,15 +1,17 @@
 # Platform Setup
 
+Start with the [repository prompt](../README.md#use-it-from-github) if your assistant can read GitHub. This works with cloud and local apps that can open the repo. If your app asks for a ZIP to install a skill, use the [optional download](../README.md#optional-install).
+
 We checked the linked provider guides on December 26, 2026. Access can depend on your app, plan, and account settings. Check the [Validation Report](validation.md) for what we tested.
 
 ## Start With the Access You Have
 
-- **Chat only.** Paste [SKILL.md](../SKILL.md). Keep a private note. Paste the current part of the list when you return. Set a reminder on your phone or calendar if you want one.
+- **Chat without repo access.** Paste [SKILL.md](../SKILL.md). Keep a private note. Paste the current part of the list when you return. Set a reminder on your phone or calendar if you want one.
 - **Files or projects.** Add the skill instructions and choose one list. An uploaded file is a copy. Start a fresh chat and check that it can see the latest edit.
 - **Scheduled runs.** Try the [morning check-in prompt](../references/morning-check-in.md) with a sample list and read-only access. Use a plain reminder if the scheduled run cannot read the current list.
 - **Connected tools.** Give access only to the list and actions you approve. Check read and write permissions separately. Keep private details out of notifications.
 
-For a folder install, unzip the package. Put the folder named `adhd-task-companion` in the location listed for your app. Keep `SKILL.md`, `references/`, and `assets/` in that folder.
+For a folder install, use a checkout of the repo or unzip the package. Put the folder named `adhd-task-companion` in the location listed for your app. Keep `SKILL.md`, `references/`, and `assets/` together.
 
 ## ChatGPT, Codex, and Claude
 
