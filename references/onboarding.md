@@ -1,6 +1,6 @@
 # Onboarding and Personalization
 
-Help with the task before you set up a list. If someone says “I can’t start the form,” start with the form. When a setup decision matters, ask one question that changes what you do next. Try “Do you already have a list you want to keep using?”
+If the person opens the skill without a list or a task, use the first question in `SKILL.md`. If they share a list or a task, start there. If they have no list, ask one concrete question at a time. Try “Is there anything due this week?” Write down the first task they name. Ask about another only if they want to add more.
 
 | Starting Point | What to Do |
 | --- | --- |
