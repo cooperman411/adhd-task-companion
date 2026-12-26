@@ -32,6 +32,15 @@ For a folder install, use a checkout of the repo or unzip the package. Put the f
 | Mistral Vibe | In Work, use Skills to add the skill. In the Vibe Code command-line app, use `.vibe/skills/` or `.agents/skills/` in a trusted workspace. You can also set a custom path. | Work scheduled tasks are in public preview and have plan limits. Test with an approved Work project, library, or connector. Check whether the schedule reads the latest list. In the command-line app, use a private local file or paste the prompt. [Vibe Naming](https://help.mistral.ai/en/articles/682992-le-chat-is-now-vibe) · [Work Skills](https://docs.mistral.ai/vibe/work/web/skills) · [Work Scheduled Tasks](https://docs.mistral.ai/vibe/work/web/scheduled-tasks) · [Vibe Code Skills](https://docs.mistral.ai/vibe/code/cli/skills) |
 | Lumo | Open Customize → Skills → Add → Upload a skill. Lumo documents ZIP and Markdown support. | Use a private Project or a Proton Drive link with limited access. Lumo documents scheduled tasks for its macOS, Windows, and Linux desktop apps. Use Run now to check access, the list version, and delivery. [Skills](https://proton.me/support/lumo-skills) · [Projects](https://proton.me/support/lumo-projects) · [Schedules](https://proton.me/support/lumo-schedules) |
 
+### Gemini Apps Upload
+
+1. Download the [skill ZIP](https://raw.githubusercontent.com/cooperman411/adhd-task-companion/main/downloads/adhd-task-companion-v0.1.0.zip).
+2. Extract it on your computer. Open Gemini and go to **Customize → Skills → Create → Upload**.
+3. Select the extracted `adhd-task-companion` folder. It contains `SKILL.md` at the top level, with `references/` and `assets/` beside it.
+4. Review the upload and select **Create**. If the folder upload is unavailable or rejected, select `SKILL.md` and add the Markdown files from `references/` and `assets/` before you create the skill.
+
+For one chat, you can paste the text from [SKILL.md](../SKILL.md). Paste or attach a reference when you need it. The extra files are instructions and a blank task list. Access to Drive, Calendar, and other tools depends on the connected apps and permissions in Gemini. Check access in the scheduled run itself before you rely on it. [Gemini Skill Upload Instructions](https://support.google.com/gemini/answer/17094296?hl=en)
+
 ## Other Assistants and Local Models
 
 | Platform | Install or Use | List Access and Scheduling |

@@ -13,6 +13,8 @@ Read SKILL.md and use it to help me with my tasks. Open the linked references as
 
 If your assistant can’t open GitHub, copy the text from [SKILL.md](SKILL.md) into the chat. To reuse the instructions, save them in your project settings if your app supports that.
 
+If Gemini can’t open the repo, paste the skill text for one chat or [upload the extracted skill folder](docs/platforms.md#gemini-apps-upload) to keep the references with it.
+
 Then tell the assistant what’s on your mind.
 
 > I need to renew my bus pass before Friday, call the dentist, and buy rice. I have ten minutes. Help me start.
