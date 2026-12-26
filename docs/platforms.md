@@ -37,9 +37,9 @@ For a folder install, use a checkout of the repo or unzip the package. Put the f
 1. Download the [skill ZIP](https://raw.githubusercontent.com/cooperman411/adhd-task-companion/main/downloads/adhd-task-companion-v0.1.0.zip).
 2. Extract it on your computer. Open Gemini and go to **Customize → Skills → Create → Upload**.
 3. Select the extracted `adhd-task-companion` folder. It contains `SKILL.md` at the top level, with `references/` and `assets/` beside it.
-4. Review the upload and select **Create**. If the folder upload is unavailable or rejected, select `SKILL.md` and add the Markdown files from `references/` and `assets/` before you create the skill.
+4. Review the upload and select **Create**.
 
-For one chat, you can paste the text from [SKILL.md](../SKILL.md). Paste or attach a reference when you need it. The extra files are instructions and a blank task list. Access to Drive, Calendar, and other tools depends on the connected apps and permissions in Gemini. Check access in the scheduled run itself before you rely on it. [Gemini Skill Upload Instructions](https://support.google.com/gemini/answer/17094296?hl=en)
+Select the whole folder in step 3. Gemini adds the references with the skill. [Google’s upload instructions](https://support.google.com/gemini/answer/17094296?hl=en)
 
 ## Other Assistants and Local Models
 

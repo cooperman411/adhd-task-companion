@@ -11,9 +11,7 @@ Go to https://github.com/cooperman411/adhd-task-companion
 Read SKILL.md and use it to help me with my tasks. Open the linked references as needed.
 ```
 
-If your assistant can’t open GitHub, copy the text from [SKILL.md](SKILL.md) into the chat. To reuse the instructions, save them in your project settings if your app supports that.
-
-If Gemini can’t open the repo, paste the skill text for one chat or [upload the extracted skill folder](docs/platforms.md#gemini-apps-upload) to keep the references with it.
+**Using Gemini?** [Download the ZIP](https://raw.githubusercontent.com/cooperman411/adhd-task-companion/main/downloads/adhd-task-companion-v0.1.0.zip) and unzip it. In Gemini, go to **Customize → Skills → Create → Upload**. Select the whole `adhd-task-companion` folder and select **Create**. The folder includes the instructions, references, and task template.
 
 Then tell the assistant what’s on your mind.
 
